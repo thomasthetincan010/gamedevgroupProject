@@ -140,7 +140,7 @@ void levelDraw() {
   e1.display();
   ui.display();
   e1.move(p1);
-  // e1.attack(ui, p1);
+  e1.attack(ui, p1);
 
   if (upgradeChoices.isEmpty() && upgradeTimer.isFinished()) {
     openUpgradeMenu();
