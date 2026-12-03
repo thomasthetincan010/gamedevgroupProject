@@ -34,6 +34,7 @@ void setup() {
   ui = new UI();
   eDist = new Timer(5000);
   eDist.start();
+e1.attack(p1,ui);
 
   upgradeTimer = new Timer(30000);
   upgradeTimer.start();
