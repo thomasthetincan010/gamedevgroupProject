@@ -24,7 +24,7 @@ void setup() {
 
   btnPlay = new Button(200, 350, 400, 150, 400, 421, "a");
   btnSettings = new Button(265, 550, 250, 50, 390, 570, "a");
-  btnBack = new Button(300, 785, 200, 75, 400, 820, "a");
+  btnBack = new Button(250, 785, 200, 75, 250, 785, "a");
   btnCredits = new Button(280, 650, 200, 50, 385, 680, "a");
   btnPause = new Button(10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button(245, 525, 300, 60, 395, 555, "a");
@@ -45,7 +45,7 @@ void draw() {
     startscreen();
     break;
   case 'S':
-    // settingscreen();
+     settingscreen();
     break;
   case 'C':
     // creditscreen();
@@ -198,6 +198,11 @@ void drawUpgradeMenu() {
     u.display();
   }
 }
+void settingscreen() {
+  // Ronan krejci
+  background(100);
+  btnBack.display();
+}
 
 void keyPressed() {
   if (key == 'w' || key == 'W') {
@@ -236,7 +241,7 @@ boolean updatep1(){
     return true;
   } else{
     return false;
-  }
+}
 }//Will Comstock
 void label(String message) {
   fill(95);
