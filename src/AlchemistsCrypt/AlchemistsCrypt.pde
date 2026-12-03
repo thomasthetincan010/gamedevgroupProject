@@ -236,7 +236,8 @@ boolean updatep1(){
     return true;
   } else{
     return false;
-  }//Will Comstock
+  }
+}//Will Comstock
 void label(String message) {
   fill(95);
   text(message, 1000,80);
