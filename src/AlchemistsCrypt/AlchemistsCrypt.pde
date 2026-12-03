@@ -57,6 +57,7 @@ void draw() {
     // pausescreen();
     break;
   case 'D':
+//Will Comstock
     // deathscreen();
 label(" you have died in your attempt to raid the crypt");
     break;
@@ -228,13 +229,14 @@ void mouseClicked() {
   if (mouseButton == RIGHT) {
   }
 }
+//WillComstock
 boolean updatep1(){
   if(p1.health ==0){
     screen = 'D';
     return true;
   } else{
     return false;
-  }
+  }//Will Comstock
 void label(String message) {
   fill(95);
   text(message, 1000,80);
