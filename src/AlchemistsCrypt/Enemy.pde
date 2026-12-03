@@ -49,16 +49,16 @@ class Enemy {
 
         u.Health = u.Health - 1;
         p.Hit=true;
-        if (x < p.x1) {
+        if (x < p.x) {
       p.x += 100;
     }
-    if (x > p.x1) {
+    if (x > p.x) {
       p.x -= 100;
     }
-    if (y < p.y1) {
+    if (y < p.y) {
       p.y += 100;
     }
-    if (y > p.y1) {
+    if (y > p.y) {
       p.y -= 100;
     }
       }
