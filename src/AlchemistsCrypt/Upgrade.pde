@@ -1,3 +1,4 @@
+// Thomas Li
 class Upgrade {
   int x, y, w, h;
   PImage icon;
@@ -6,31 +7,28 @@ class Upgrade {
   String description;
   boolean isClicked = false;
 
-  Upgrade(int posX, int posY) {
+  Upgrade(int posX, int posY, char upgradeType) {
     x = posX;
     y = posY;
     w = 120;
     h = 160;
+    type = upgradeType;
 
-    float uValue = random(3);
-    if (uValue > 2.0) {
-      type = 'a';
+    if (type == 'a') {
       name = "Upgrade A";
-      description = "This is Upgrade A. Gives Health.";
+      description = "Gives +1 Health.";
       icon = loadImage("Upgradea.png");
-    } else if (uValue > 1.0) {
-      type = 'b';
+    } else if (type == 'b') {
       name = "Upgrade B";
-      description = "This is Upgrade B. No idea what it does.";
-      //  icon = loadImage("Upgradeb.png");
+      description = "This is Upgrade B.";
+      // icon = loadImage("Upgradeb.png");
     } else {
-      type = 'c';
       name = "Upgrade C";
-      description = "This is Upgrade C. Also no idea what this does.";
-      //  icon = loadImage("Upgradec.png");
+      description = "This is Upgrade C.";
+      // icon = loadImage("Upgradec.png");
     }
   }
-  // MEMBER METHODS:
+
   void display() {
     if (isClicked) return;
 
@@ -64,9 +62,6 @@ class Upgrade {
       image(icon, x, y, 40, 40);
     }
 
-
-
-
     if (isHovered) {
       int boxW = 180;
       int boxH = 90;
@@ -97,17 +92,21 @@ class Upgrade {
     popStyle();
   }
 
-  void checkClick() {
+  boolean checkClick() {
     if (!isClicked && mouseX > x - w/2 && mouseX < x + w/2 && mouseY > y - h/2 && mouseY < y + h/2) {
       isClicked = true;
       applyUpgradeEffect();
+      return true;
     }
+    return false;
   }
 
   void applyUpgradeEffect() {
     println("Picked up " + name + " (Type: " + type + ")");
     if (type == 'a') {
       ui.Health += 1;
+    } else if (type == 'b') {
+    } else if (type == 'c') {
     }
   }
 }
