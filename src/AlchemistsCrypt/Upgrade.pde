@@ -20,7 +20,7 @@ class Upgrade {
       icon = loadImage("Upgradea.png");
     } else if (type == 'b') {
       name = "Upgrade B";
-      description = "Gives +1 PLayer Speed. ";
+      description = "Gives +2 PLayer Speed. ";
       icon = loadImage("Upgradeb.png");
     } else {
       name = "Upgrade C";
@@ -106,7 +106,7 @@ class Upgrade {
     if (type == 'a') {
       ui.Health += 1;
     } else if (type == 'b') {
-      p1.speed += 1;
+      p1.speed += 2;
     } else if (type == 'c') {
     }
   }
