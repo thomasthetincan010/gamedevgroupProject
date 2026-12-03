@@ -35,7 +35,7 @@ void setup() {
   eDist = new Timer(5000);
   eDist.start();
 
-  upgradeTimer = new Timer(60000);
+  upgradeTimer = new Timer(30000);
   upgradeTimer.start();
 }
 
