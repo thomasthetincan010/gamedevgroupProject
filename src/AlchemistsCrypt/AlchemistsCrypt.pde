@@ -227,3 +227,7 @@ void mouseClicked() {
   if (mouseButton == RIGHT) {
   }
 }
+void label(String message) {
+  fill(95);
+  text(message, 1000,80);
+}
