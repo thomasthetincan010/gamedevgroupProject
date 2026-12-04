@@ -243,3 +243,17 @@ void mouseClicked() {
   if (mouseButton == RIGHT) {
   }
 }
+//WillComstock
+
+boolean updatep1() {
+  if (p1.health ==0) {
+    screen = 'D';
+ return true;
+  } else {
+return false;
+  }
+}//Will Comstock
+void label(String message) {
+  fill(95);
+  text(message, 1000, 80);
+}
