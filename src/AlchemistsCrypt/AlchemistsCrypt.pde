@@ -3,7 +3,7 @@
 UI ui;
 Boolean start, W, A, S, D;
 char screen = 'M';
-PImage main;
+PImage main,Gamever1;
 Button[] buttons = new Button[4];
 Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu;
 Upgrade u1;
@@ -23,6 +23,7 @@ void setup() {
   S= false;
   W= false;
   main = loadImage("Main.png");
+  Gamever1 = loadImage("Gameover3.png");
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
   btnSettings = new Button (800, 750, 100, 50, 800, 750, "Settings");
@@ -61,7 +62,9 @@ void draw() {
     break;
   case 'D':
     //deathscreen();
-    text(" you have died in your attempt to raid the crypt", 100, 100);
+    //text(" you have died in your attempt to raid the crypt", 100, 100);
+image(Gamever1,0,0,width,height);
+break;
   }
 }
 //Jonah White
