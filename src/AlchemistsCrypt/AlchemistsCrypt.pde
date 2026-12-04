@@ -133,25 +133,22 @@ void levelDraw() {
   u1.display();
   e1.attack(p1, ui);
 
-if (upgradeChoices.isEmpty()) {
-    boolean abReady = upgradeTimerAB.isFinished();
-    boolean cReady = upgradeTimerC.isFinished();
+//// Check clicks on upgrade choice cards if open
+  //   if (!upgradeChoices.isEmpty()) {
+  //     for (int i = upgradeChoices.size() - 1; i >= 0; i--) {
+  //       Upgrade u = upgradeChoices.get(i);
+  //       if (u.checkClick()) {
+  //         upgradeChoices.clear();
+  //         upgradeTimer.start(); // Start cooldown for the next upgrade wave
+  //         break;
+  //       }
+  //     }
+  //   }
+  //   break;
 
-    if (abReady && cReady) {
-      openUpgradeMenu(new char[]{'a', 'b', 'c'});
-      upgradeTimerAB.start();
-      upgradeTimerC.start();
-    } else if (abReady) {
-      openUpgradeMenu(new char[]{'a', 'b'});
-      upgradeTimerAB.start();
-    } else if (cReady) {
-      openUpgradeMenu(new char[]{'c'});
-      upgradeTimerC.start();
-    }
-  }
-  if (upgradeChoices.isEmpty() && upgradeTimer.isFinished()) {
-      openUpgradeMenu();
-    }
+  //if (upgradeChoices.isEmpty() && upgradeTimer.isFinished()) {
+  //    openUpgradeMenu();
+  //  }
 
   //Smooth Movement
   if ( W==true ) {
@@ -184,27 +181,28 @@ if (upgradeChoices.isEmpty()) {
       p1.Hit = true;
     }
   }
-  if (!upgradeChoices.isEmpty()) {
-    drawUpgradeMenu();
-  }
-}
+  // Draw upgrade choice cards on top of the level
+  //  if (!upgradeChoices.isEmpty()) {
+  //    drawUpgradeMenu();
+  //  }
+  //}
 
-void openUpgradeMenu(char[] options) {
-  upgradeChoices.clear();
-  int spacing = 150;
-  float startX = width / 2.0 - ((options.length - 1) * spacing) / 2.0;
-  int centerY = height / 2;
+  //void openUpgradeMenu() {
+  //  upgradeChoices.clear();
+  //  char[] options = {'a', 'b', 'c'};
+  //  int spacing = 150;
+  //  int startX = width / 2 - spacing;
+  //  int centerY = height / 2;
 
-  for (int i = 0; i < options.length; i++) {
-    upgradeChoices.add(new Upgrade(round(startX + i * spacing), centerY, options[i]));
-  }
-}
+  //  for (int i = 0; i < options.length; i++) {
+  //    upgradeChoices.add(new Upgrade(startX + i * spacing, centerY, options[i]));
+  //  }
+  //}
 
-void drawUpgradeMenu() {
-  for (Upgrade u : upgradeChoices) {
-    u.display();
-  }
-}
+  //void drawUpgradeMenu() {
+  //  for (Upgrade u : upgradeChoices) {
+  //    u.display();
+  //  }
 void settingscreen() {
   // Ronan krejci
   background(100);
