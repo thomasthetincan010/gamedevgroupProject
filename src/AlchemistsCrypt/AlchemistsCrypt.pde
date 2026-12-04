@@ -56,7 +56,7 @@ void draw() {
     startscreen();
     break;
   case 'S':
-    //settingscreen();
+    settingscreen();
     break;
   case 'P':
     levelDraw();
@@ -210,7 +210,7 @@ void levelDraw() {
   //  }
 void settingscreen() {
   // Ronan krejci
-  background(100);
+  background(255);
   btnBack.display();
  image(settingsArt, 100, 100);
 }
