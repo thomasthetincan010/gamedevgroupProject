@@ -39,12 +39,15 @@ settingsArt = loadImage("settingsArt.png");
   ui = new UI();
   eDist = new Timer(5000);
   eDist.start();
+e1.x = 500;
+  e1.y = 500;
 
   // Initialize the single upgrade card in the center of the screen
   u1 = new Upgrade(width / 2, height / 2);
 
   //  upgradeTimer = new Timer(60000);
   //upgradeTimer.start();
+
 }
 
 void draw() {
