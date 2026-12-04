@@ -246,7 +246,7 @@ void mouseClicked() {
 //WillComstock
 
 boolean updatep1() {
-  if (p1.health ==0) {
+  if (p1.health <=0) {
     screen = 'D';
  return true;
   } else {
