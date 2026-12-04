@@ -6,6 +6,7 @@ char screen = 'M';
 PImage main,Gamever1;
 Button[] buttons = new Button[4];
 Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu;
+PImage settingsArt;
 Upgrade u1;
 Player p1;
 Enemy e1;
@@ -31,6 +32,7 @@ void setup() {
   btnCredits = new Button (280, 650, 200, 50, 385, 680, "a");
   btnPause = new Button (10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button (245, 525, 300, 60, 395, 555, "a");
+settingsArt = loadImage("settingsArt.png");
 
   p1 = new Player();
   e1 = new Enemy(50, 50);
@@ -207,6 +209,7 @@ void settingscreen() {
   // Ronan krejci
   background(100);
   btnBack.display();
+ image(settingsArt, 100, 100);
 }
 
 void keyPressed() {
