@@ -14,7 +14,8 @@ ArrayList<Projectile> projectiles = new ArrayList<Projectile>();
 ArrayList<Upgrade> upgradeChoices = new ArrayList<Upgrade>();
 Timer eDist;
 Timer upgradeTimer;
-
+Timer upgradeTimerAB;
+Timer upgradeTimerC;
 void setup() {
 
   size(1600, 1000);
@@ -24,7 +25,7 @@ void setup() {
   S= false;
   W= false;
   main = loadImage("Main.png");
-  Gamever1 = loadImage("Gameover2.png");
+  Gamever1 = loadImage("Gameover3.png");
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
   btnSettings = new Button (800, 750, 100, 50, 800, 750, "Settings");
@@ -42,14 +43,11 @@ settingsArt = loadImage("settingsArt.png");
 e1.x = 500;
   e1.y = 500;
 
-  // Initialize the single upgrade card in the center of the screen
-  u1 = new Upgrade(width / 2, height / 2);
-
-  //  upgradeTimer = new Timer(60000);
-  //upgradeTimer.start();
-
+upgradeTimerAB = new Timer(int(random(25000, 80000)));
+  upgradeTimerAB.start();
+  upgradeTimerC = new Timer(int(random(60100, 99010)));
+  upgradeTimerC.start();
 }
-
 void draw() {
   switch(screen) {
   case 'M':
@@ -68,7 +66,7 @@ void draw() {
   case 'D':
     //deathscreen();
     //text(" you have died in your attempt to raid the crypt", 100, 100);
-image(Gamever1,width/2, height/2);
+image(Gamever1,0,0,width,height);
 break;
   }
 }
@@ -119,6 +117,15 @@ void mousePressed() {
       screen = 'R';
       break;
     }
+    if (!upgradeChoices.isEmpty()) {
+      for (int i = upgradeChoices.size() - 1; i >= 0; i--) {
+        Upgrade u = upgradeChoices.get(i);
+        if (u.checkClick()) {
+          upgradeChoices.clear();
+          break;
+        }
+      }
+    }
   case 'R':
     if (btnMainMenu.clicked()) {
       screen = 'M';
@@ -135,25 +142,28 @@ void levelDraw() {
   e1.display();
   ui.display();
   e1.move(p1);
-  u1.display();
+  //u1.display();
   e1.attack(p1, ui);
 
-//// Check clicks on upgrade choice cards if open
-  //   if (!upgradeChoices.isEmpty()) {
-  //     for (int i = upgradeChoices.size() - 1; i >= 0; i--) {
-  //       Upgrade u = upgradeChoices.get(i);
-  //       if (u.checkClick()) {
-  //         upgradeChoices.clear();
-  //         upgradeTimer.start(); // Start cooldown for the next upgrade wave
-  //         break;
-  //       }
-  //     }
-  //   }
-  //   break;
-
-  //if (upgradeChoices.isEmpty() && upgradeTimer.isFinished()) {
-  //    openUpgradeMenu();
-  //  }
+  if (upgradeChoices.isEmpty()) {
+    boolean abReady = upgradeTimerAB.isFinished();
+    boolean cReady = upgradeTimerC.isFinished();
+    if (abReady && cReady) {
+      openUpgradeMenu(new char[]{'a', 'b', 'c'});
+      upgradeTimerAB = new Timer(int(random(25000, 80000)));
+      upgradeTimerAB.start();
+      upgradeTimerC = new Timer(int(random(60100, 99010)));
+      upgradeTimerC.start();
+    } else if (abReady) {
+      openUpgradeMenu(new char[]{'a', 'b'});
+      upgradeTimerAB = new Timer(int(random(25000, 80000)));
+      upgradeTimerAB.start();
+    } else if (cReady) {
+      openUpgradeMenu(new char[]{'c'});
+      upgradeTimerC = new Timer(int(random(60100, 99010)));
+      upgradeTimerC.start();
+    }
+  }
 
   //Smooth Movement
   if ( W==true ) {
@@ -186,28 +196,27 @@ void levelDraw() {
       p1.Hit = true;
     }
   }
-  // Draw upgrade choice cards on top of the level
-  //  if (!upgradeChoices.isEmpty()) {
-  //    drawUpgradeMenu();
-  //  }
-  //}
+   if (!upgradeChoices.isEmpty()) {
+    drawUpgradeMenu();
+  }
+}
 
-  //void openUpgradeMenu() {
-  //  upgradeChoices.clear();
-  //  char[] options = {'a', 'b', 'c'};
-  //  int spacing = 150;
-  //  int startX = width / 2 - spacing;
-  //  int centerY = height / 2;
+void openUpgradeMenu(char[] options) {
+  upgradeChoices.clear();
+  int spacing = 150;
+  int startX = width / 2 - ((options.length - 1) * spacing) / 2;
+  int centerY = height / 2;
 
-  //  for (int i = 0; i < options.length; i++) {
-  //    upgradeChoices.add(new Upgrade(startX + i * spacing, centerY, options[i]));
-  //  }
-  //}
+  for (int i = 0; i < options.length; i++) {
+    upgradeChoices.add(new Upgrade(startX + i * spacing, centerY, options[i]));
+  }
+}
 
-  //void drawUpgradeMenu() {
-  //  for (Upgrade u : upgradeChoices) {
-  //    u.display();
-  //  }
+void drawUpgradeMenu() {
+  for (Upgrade u : upgradeChoices) {
+    u.display();
+  }
+}
 void settingscreen() {
   // Ronan krejci
   background(255);
@@ -241,7 +250,9 @@ void keyReleased() {
 
 void mouseClicked() {
   // it checks if clicked or not
-  u1.checkClick();
+  if (u1 != null) {
+    u1.checkClick();
+  }
   if ( mouseButton == LEFT) {
   }
   if (mouseButton == RIGHT) {
@@ -261,3 +272,5 @@ void label(String message) {
   fill(95);
   text(message, 1000, 80);
 }
+
+
