@@ -3,7 +3,7 @@
 UI ui;
 Boolean start, W, A, S, D;
 char screen = 'M';
-PImage main, Gamever1, floor;
+PImage main, Gameover1, floor;
 Button[] buttons = new Button[4];
 Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu, btnEasy, btnHard;
 PImage settingsArt;
@@ -25,7 +25,7 @@ void setup() {
   S= false;
   W= false;
   main = loadImage("Main.png");
-  Gamever1 = loadImage("Gameover2.png");
+  Gameover1 = loadImage("Gameover2.png");
   floor = loadImage("Floor.png");
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
@@ -35,7 +35,6 @@ void setup() {
   btnPause = new Button (10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button (245, 525, 300, 60, 395, 555, "a");
   btnEasy = new Button (1400, 500, 300, 200, 1400, 500, "Easy");
-btnHard = new Button (1400, 750, 200, 200, 1500, 850, "Hard");
   settingsArt = loadImage("settingsArt.png");
 
   p1 = new Player();
@@ -68,13 +67,15 @@ void draw() {
     //pausescreen();
     break;
   case 'D':
-    //deathscreen();
-    //text(" you have died in your attempt to raid the crypt", 100, 100);
-    background(0, 0, 0);
-    image(Gamever1, width/2, height/2);
+    deathscreen();
     break;
   }
 }
+void deathscreen() {
+  background(#2f332a);
+  image(Gameover1, width/2, height/2);
+}
+
 //Jonah White
 void startscreen() {
   //Main menu
@@ -117,11 +118,6 @@ void mousePressed() {
       screen = 'M';
       eDist.totalTime = 5000;
       break;
-    }
-if (btnHard.clicked()) {
-      screen = 'M';
-      eDist.totalTime = 2500;
-     break;
     }
   case 'C':
     if (btnBack.clicked()) {
@@ -244,14 +240,9 @@ void drawUpgradeMenu() {
 }
 void settingscreen() {
   // Ronan krejci
-  background(42,52,114);
+  background(#2f332a);
   btnBack.display();
   btnEasy.display();
-  btnHard.display();
- image(settingsArt, 100, 100);
- fill(1);
- text("Easy", 1500, 600);
- text("Hard",1500, 850);
 }
 
 void keyPressed() {
