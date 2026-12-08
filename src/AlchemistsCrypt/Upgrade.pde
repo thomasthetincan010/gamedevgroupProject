@@ -25,7 +25,7 @@ class Upgrade {
     } else {
       name = "Upgrade C";
       description = "This is Upgrade C.";
-      // icon = loadImage("Upgradec.png");
+     icon = loadImage("Upgradec.png");
     }
   }
 
