@@ -35,6 +35,7 @@ void setup() {
   btnPause = new Button (10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button (245, 525, 300, 60, 395, 555, "a");
   btnEasy = new Button (1400, 500, 300, 200, 1400, 500, "Easy");
+btnHard = new Button (1400, 750, 200, 200, 1500, 850, "Hard");
   settingsArt = loadImage("settingsArt.png");
 
   p1 = new Player();
@@ -116,6 +117,11 @@ void mousePressed() {
       screen = 'M';
       eDist.totalTime = 5000;
       break;
+    }
+if (btnHard.clicked()) {
+      screen = 'M';
+      eDist.totalTime = 2500;
+     break;
     }
   case 'C':
     if (btnBack.clicked()) {
@@ -238,9 +244,14 @@ void drawUpgradeMenu() {
 }
 void settingscreen() {
   // Ronan krejci
-  background(#2f332a);
+  background(42,52,114);
   btnBack.display();
   btnEasy.display();
+  btnHard.display();
+ image(settingsArt, 100, 100);
+ fill(1);
+ text("Easy", 1500, 600);
+ text("Hard",1500, 850);
 }
 
 void keyPressed() {
