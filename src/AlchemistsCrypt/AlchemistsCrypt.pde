@@ -226,7 +226,7 @@ void drawUpgradeMenu() {
 }
 void settingscreen() {
   // Ronan krejci
-  background(255);
+  background(42,52,114);
   btnBack.display();
  image(settingsArt, 100, 100);
 }
