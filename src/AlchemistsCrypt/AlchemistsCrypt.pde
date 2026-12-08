@@ -25,7 +25,7 @@ void setup() {
   S= false;
   W= false;
   main = loadImage("Main.png");
-  Gamever1 = loadImage("Gameover3.png");
+  Gamever1 = loadImage("Gameover2.png");
   floor = loadImage("Floor.png");
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
@@ -68,7 +68,7 @@ void draw() {
     //deathscreen();
     //text(" you have died in your attempt to raid the crypt", 100, 100);
  background(0,0,0);
-image(Gamever1,0,0,width,height);
+image(Gamever1,width/2,height/2);
 break;
   }
 }
