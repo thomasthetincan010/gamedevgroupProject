@@ -3,9 +3,9 @@
 UI ui;
 Boolean start, W, A, S, D;
 char screen = 'M';
-PImage main,Gamever1, floor;
+PImage main, Gamever1, floor;
 Button[] buttons = new Button[4];
-Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu,btnEasy,btnHard;
+Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu, btnEasy, btnHard;
 PImage settingsArt;
 Upgrade u1;
 Player p1;
@@ -34,19 +34,18 @@ void setup() {
   btnCredits = new Button (280, 650, 200, 50, 385, 680, "a");
   btnPause = new Button (10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button (245, 525, 300, 60, 395, 555, "a");
-btnEasy = new Button (1400, 500, 300, 200, 1400, 500, "Easy");
-  //btnHard = new Button ():
-settingsArt = loadImage("settingsArt.png");
+  btnEasy = new Button (1400, 500, 300, 200, 1400, 500, "Easy");
+  settingsArt = loadImage("settingsArt.png");
 
   p1 = new Player();
   e1 = new Enemy(50, 50);
   ui = new UI();
   eDist = new Timer(5000);
   eDist.start();
-e1.x = 500;
+  e1.x = 500;
   e1.y = 500;
 
-upgradeTimerAB = new Timer(int(random(25000, 80000)));
+  upgradeTimerAB = new Timer(int(random(25000, 80000)));
   upgradeTimerAB.start();
   upgradeTimerC = new Timer(int(random(60100, 99010)));
   upgradeTimerC.start();
@@ -60,6 +59,7 @@ void draw() {
     settingscreen();
     break;
   case 'P':
+
     levelDraw();
     break;
 
@@ -69,9 +69,9 @@ void draw() {
   case 'D':
     //deathscreen();
     //text(" you have died in your attempt to raid the crypt", 100, 100);
- background(0,0,0);
-image(Gamever1,width/2,height/2);
-break;
+    background(0, 0, 0);
+    image(Gamever1, width/2, height/2);
+    break;
   }
 }
 //Jonah White
@@ -98,6 +98,7 @@ void mousePressed() {
   case 'M':
     if (btnPlay.clicked()) {
       screen = 'P';
+
       break;
     } else if (btnSettings.clicked()) {
       screen = 'S';
@@ -106,15 +107,11 @@ void mousePressed() {
       screen = 'C';
       break;
     }
- case 'S':
+  case 'S':
     if (btnBack.clicked()) {
       screen = 'M';
       break;
     }
-    //if (btnHard.clicked()) {
-    //  screen = 'M';
-    //  break;
-    //}
     if (btnEasy.clicked()) {
       screen = 'M';
       eDist.totalTime = 5000;
@@ -148,13 +145,16 @@ void mousePressed() {
   println("screen:" + screen);
 }
 
-void levelDraw() {
+void Background() {
   background(#2f332a);
 
   image(floor, 500, 250);
   image(floor, 1100, 250);
   image(floor, 500, 778);
   image(floor, 1100, 778);
+}
+void levelDraw() {
+  Background();
 
   p1.display();
   p1.move();
@@ -214,12 +214,8 @@ void levelDraw() {
       ui.Health = ui.Health - 1;
       p1.Hit = true;
     }
-if (p.x<0) {projectiles.remove(p);} else 
-    if (p.x>1600) {projectiles.remove(p);} else
-    if (p.y<0) {projectiles.remove(p);} else
-    if (p.y>1000) {projectiles.remove(p);}
   }
-   if (!upgradeChoices.isEmpty()) {
+  if (!upgradeChoices.isEmpty()) {
     drawUpgradeMenu();
   }
 }
@@ -242,13 +238,9 @@ void drawUpgradeMenu() {
 }
 void settingscreen() {
   // Ronan krejci
-  background(42,52,114);
+  background(#2f332a);
   btnBack.display();
   btnEasy.display();
- image(settingsArt, 100, 100);
- fill(1);
- text("Easy", 1500, 600);
- 
 }
 
 void keyPressed() {
@@ -290,14 +282,12 @@ void mouseClicked() {
 boolean updatep1() {
   if (p1.health <=0) {
     screen = 'D';
- return true;
+    return true;
   } else {
-return false;
+    return false;
   }
 }//Will Comstock
 void label(String message) {
   fill(95);
   text(message, 1000, 80);
 }
-
-
