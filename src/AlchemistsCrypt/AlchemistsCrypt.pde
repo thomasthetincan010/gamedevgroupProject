@@ -67,6 +67,7 @@ void draw() {
   case 'D':
     //deathscreen();
     //text(" you have died in your attempt to raid the crypt", 100, 100);
+ background(0,0,0);
 image(Gamever1,0,0,width,height);
 break;
   }
