@@ -214,6 +214,10 @@ void levelDraw() {
       ui.Health = ui.Health - 1;
       p1.Hit = true;
     }
+if (p.x<0) {projectiles.remove(p);} else 
+    if (p.x>1600) {projectiles.remove(p);} else
+    if (p.y<0) {projectiles.remove(p);} else
+    if (p.y>1000) {projectiles.remove(p);}
   }
    if (!upgradeChoices.isEmpty()) {
     drawUpgradeMenu();
