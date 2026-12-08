@@ -3,7 +3,7 @@
 UI ui;
 Boolean start, W, A, S, D;
 char screen = 'M';
-PImage main,Gamever1;
+PImage main,Gamever1, floor;
 Button[] buttons = new Button[4];
 Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu;
 PImage settingsArt;
@@ -26,6 +26,7 @@ void setup() {
   W= false;
   main = loadImage("Main.png");
   Gamever1 = loadImage("Gameover3.png");
+  floor = loadImage("Floor.png");
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
   btnSettings = new Button (800, 750, 100, 50, 800, 750, "Settings");
@@ -136,7 +137,13 @@ void mousePressed() {
 }
 
 void levelDraw() {
-  background(200);
+  background(#2f332a);
+
+  image(floor, 500, 250);
+  image(floor, 1100, 250);
+  image(floor, 500, 778);
+  image(floor, 1100, 778);
+
   p1.display();
   p1.move();
   e1.display();
