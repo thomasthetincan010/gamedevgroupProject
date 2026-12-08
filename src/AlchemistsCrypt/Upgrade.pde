@@ -1,4 +1,3 @@
-// Thomas Li
 class Upgrade {
   int x, y, w, h;
   PImage icon;
@@ -20,12 +19,12 @@ class Upgrade {
       icon = loadImage("Upgradea.png");
     } else if (type == 'b') {
       name = "Upgrade B";
-      description = "Gives +2 PLayer Speed. ";
+      description = "Gives +2 Player Speed.";
       icon = loadImage("Upgradeb.png");
     } else {
       name = "Upgrade C";
-      description = "This is Upgrade C.";
-     icon = loadImage("Upgradec.png");
+      description = "Either really good or bad. ";
+      icon = loadImage("Upgradec.png");
     }
   }
 
@@ -108,6 +107,15 @@ class Upgrade {
     } else if (type == 'b') {
       p1.speed += 2;
     } else if (type == 'c') {
+// 60% chance for a lucky roll , 40% for an unlucky roll 
+      float roll = random(1);
+      if (roll > 0.4) {
+        ui.Health += 2;
+        p1.speed += 4;
+      } else {
+        ui.Health -= 1;
+        p1.speed -= 3;
+      }
     }
   }
 }
