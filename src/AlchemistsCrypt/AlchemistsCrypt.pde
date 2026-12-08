@@ -5,7 +5,7 @@ Boolean start, W, A, S, D;
 char screen = 'M';
 PImage main,Gamever1, floor;
 Button[] buttons = new Button[4];
-Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu;
+Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu,btnEasy,btnHard;
 PImage settingsArt;
 Upgrade u1;
 Player p1;
@@ -34,6 +34,8 @@ void setup() {
   btnCredits = new Button (280, 650, 200, 50, 385, 680, "a");
   btnPause = new Button (10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button (245, 525, 300, 60, 395, 555, "a");
+btnEasy = new Button (1400, 500, 300, 200, 1400, 500, "Easy");
+  //btnHard = new Button ():
 settingsArt = loadImage("settingsArt.png");
 
   p1 = new Player();
@@ -104,9 +106,18 @@ void mousePressed() {
       screen = 'C';
       break;
     }
-  case 'S':
+ case 'S':
     if (btnBack.clicked()) {
       screen = 'M';
+      break;
+    }
+    //if (btnHard.clicked()) {
+    //  screen = 'M';
+    //  break;
+    //}
+    if (btnEasy.clicked()) {
+      screen = 'M';
+      eDist.totalTime = 5000;
       break;
     }
   case 'C':
@@ -229,7 +240,11 @@ void settingscreen() {
   // Ronan krejci
   background(42,52,114);
   btnBack.display();
+  btnEasy.display();
  image(settingsArt, 100, 100);
+ fill(1);
+ text("Easy", 1500, 600);
+ 
 }
 
 void keyPressed() {
