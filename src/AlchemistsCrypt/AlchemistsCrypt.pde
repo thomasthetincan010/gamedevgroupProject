@@ -45,9 +45,9 @@ void setup() {
   e1.x = 500;
   e1.y = 500;
 
-  upgradeTimerAB = new Timer(int(random(25000, 80000)));
+  upgradeTimerAB = new Timer(int(random(15000, 63000)));
   upgradeTimerAB.start();
-  upgradeTimerC = new Timer(int(random(60100, 99010)));
+  upgradeTimerC = new Timer(int(random(31415, 98166)));
   upgradeTimerC.start();
 }
 void draw() {
@@ -166,22 +166,22 @@ void levelDraw() {
   //u1.display();
   e1.attack(p1, ui);
 
-  if (upgradeChoices.isEmpty()) {
+   if (upgradeChoices.isEmpty()) {
     boolean abReady = upgradeTimerAB.isFinished();
     boolean cReady = upgradeTimerC.isFinished();
     if (abReady && cReady) {
       openUpgradeMenu(new char[]{'a', 'b', 'c'});
-      upgradeTimerAB = new Timer(int(random(25000, 80000)));
+      upgradeTimerAB = new Timer(int(random(15000, 63000)));
       upgradeTimerAB.start();
-      upgradeTimerC = new Timer(int(random(60100, 99010)));
+      upgradeTimerC = new Timer(int(random(31415, 98166)));
       upgradeTimerC.start();
     } else if (abReady) {
       openUpgradeMenu(new char[]{'a', 'b'});
-      upgradeTimerAB = new Timer(int(random(25000, 80000)));
+      upgradeTimerAB = new Timer(int(random(15000, 63000)));
       upgradeTimerAB.start();
     } else if (cReady) {
       openUpgradeMenu(new char[]{'c'});
-      upgradeTimerC = new Timer(int(random(60100, 99010)));
+      upgradeTimerC = new Timer(int(random(31415, 98166)));
       upgradeTimerC.start();
     }
   }
@@ -221,15 +221,17 @@ void levelDraw() {
     drawUpgradeMenu();
   }
 }
-
+// Thomas Li
 void openUpgradeMenu(char[] options) {
   upgradeChoices.clear();
+  char[] optionsWithSkip = new char[options.length + 1];
+  arrayCopy(options, optionsWithSkip);
+  optionsWithSkip[options.length] = 'n'; // <-- CHANGE THIS LINE FROM 's' TO 'n'
   int spacing = 150;
-  int startX = width / 2 - ((options.length - 1) * spacing) / 2;
+  int startX = width / 2 - ((optionsWithSkip.length - 1) * spacing) / 2;
   int centerY = height / 2;
-
-  for (int i = 0; i < options.length; i++) {
-    upgradeChoices.add(new Upgrade(startX + i * spacing, centerY, options[i]));
+  for (int i = 0; i < optionsWithSkip.length; i++) {
+    upgradeChoices.add(new Upgrade(startX + i * spacing, centerY, optionsWithSkip[i]));
   }
 }
 
