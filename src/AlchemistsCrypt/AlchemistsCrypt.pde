@@ -217,6 +217,9 @@ void levelDraw() {
       p1.Hit = true;
     }
   }
+ if (p.isOffScreen() == true) {
+          projectiles.remove(p);
+  }
   if (!upgradeChoices.isEmpty()) {
     drawUpgradeMenu();
   }
