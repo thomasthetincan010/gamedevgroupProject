@@ -3,7 +3,7 @@
 UI ui;
 Boolean start, W, A, S, D;
 char screen = 'M';
-PImage main, Gameover1, floor;
+PImage main, Gamever1, floor;
 Button[] buttons = new Button[4];
 Button btnPlay, btnSettings, btnCredits, btnBack, btnPause, btnMainMenu, btnEasy, btnHard;
 PImage settingsArt;
@@ -25,7 +25,7 @@ void setup() {
   S= false;
   W= false;
   main = loadImage("Main.png");
-  Gameover1 = loadImage("Gameover2.png");
+  Gamever1 = loadImage("Gameover2.png");
   floor = loadImage("Floor.png");
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
@@ -73,7 +73,7 @@ void draw() {
 }
 void deathscreen() {
   background(#2f332a);
-  image(Gameover1, width/2, height/2);
+  image(Gamever1, width/2, height/2);
 }
 
 //Jonah White
