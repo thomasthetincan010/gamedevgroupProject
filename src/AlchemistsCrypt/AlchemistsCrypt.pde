@@ -73,7 +73,7 @@ void draw() {
 }
 void deathscreen() {
   background(#2f332a);
-  image(Gameover1, width/2, height/2);
+  image(Gamever1, width/2, height/2);
 }
 
 //Jonah White
