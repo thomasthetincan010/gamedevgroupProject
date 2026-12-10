@@ -44,4 +44,10 @@ class Projectile {
       return false;
     }
   }
+  boolean isOffScreen(){
+    if( y<0 || y>1000|| x> 1600||x<0){
+      return true;
+    } else{ return false;
+    }
+  }
 }
