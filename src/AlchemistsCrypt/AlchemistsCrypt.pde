@@ -64,7 +64,7 @@ void draw() {
     break;
 
   case 'L':
-    //pausescreen();
+    //winscreen();
     break;
   case 'D':
     deathscreen();
@@ -297,4 +297,7 @@ boolean updatep1() {
 void label(String message) {
   fill(95);
   text(message, 1000, 80);
+}
+void winscreen(){
+  loadImage("Winscreen1.png");
 }
