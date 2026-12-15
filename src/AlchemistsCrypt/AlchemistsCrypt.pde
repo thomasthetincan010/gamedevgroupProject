@@ -12,7 +12,7 @@ Player p1;
 Enemy e1;
 ArrayList<Projectile> projectiles = new ArrayList<Projectile>();
 ArrayList<Upgrade> upgradeChoices = new ArrayList<Upgrade>();
-Timer eDist;
+Timer eDist, eUpg;
 
 int upgradePoints = 0;
 Timer pointTimer;
@@ -45,6 +45,7 @@ void setup() {
   eDist.start();
   e1.x = 500;
   e1.y = 500;
+  eUpg = new Timer(20000);
 
   pointTimer = new Timer(int(random(500, 5000)));
   pointTimer.start();
@@ -183,6 +184,13 @@ void levelDraw() {
     upgradePoints++;
     pointTimer = new Timer(int(random(500, 5000)));
     pointTimer.start();
+  }
+  if (eUpg.isFinished()) {
+    eUpg.start();
+    eDist.totalTime -= 100;
+    if (eDist.totalTime < 1) {
+      eDist.totalTime = 1;
+    }
   }
 
   //Smooth Movement
