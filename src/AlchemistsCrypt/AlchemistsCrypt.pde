@@ -215,13 +215,11 @@ void levelDraw() {
       ui.Health = ui.Health - 1;
       p1.Hit = true;
     }
-    // Thomas Li: Off-screen projectile cleanup
     if (p.isOffScreen() == true) {
       projectiles.remove(p);
     }
   }
 
-  // --- DRAW SHOP BUTTON ON HUD MID-GAME ---
   fill(0, 100, 200);
   stroke(255);
   strokeWeight(2);
