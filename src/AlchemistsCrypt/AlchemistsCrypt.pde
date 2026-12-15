@@ -13,9 +13,10 @@ Enemy e1;
 ArrayList<Projectile> projectiles = new ArrayList<Projectile>();
 ArrayList<Upgrade> upgradeChoices = new ArrayList<Upgrade>();
 Timer eDist;
-Timer upgradeTimer;
-Timer upgradeTimerAB;
-Timer upgradeTimerC;
+
+int upgradePoints = 0;
+Timer pointTimer;
+
 void setup() {
 
   size(1600, 1000);
@@ -45,10 +46,8 @@ void setup() {
   e1.x = 500;
   e1.y = 500;
 
-  upgradeTimerAB = new Timer(int(random(15000, 63000)));
-  upgradeTimerAB.start();
-  upgradeTimerC = new Timer(int(random(31415, 98166)));
-  upgradeTimerC.start();
+  pointTimer = new Timer(int(random(1000, 5000)));
+  pointTimer.start();
 }
 void draw() {
   switch(screen) {
@@ -59,10 +58,11 @@ void draw() {
     settingscreen();
     break;
   case 'P':
-
     levelDraw();
     break;
-
+  case 'U':
+    upgradeMenuScreen();
+    break;
   case 'L':
     //winscreen();
     break;
@@ -100,7 +100,6 @@ void mousePressed() {
   case 'M':
     if (btnPlay.clicked()) {
       screen = 'P';
-
       break;
     } else if (btnSettings.clicked()) {
       screen = 'S';
@@ -129,15 +128,29 @@ void mousePressed() {
       screen = 'R';
       break;
     }
-    if (!upgradeChoices.isEmpty()) {
-      for (int i = upgradeChoices.size() - 1; i >= 0; i--) {
-        Upgrade u = upgradeChoices.get(i);
-        if (u.checkClick()) {
+    if (mouseX > width - 220 && mouseX < width - 20 && mouseY > 20 && mouseY < 70) {
+      screen = 'U';
+      break;
+    }
+    break;
+  case 'U':
+    if (btnBack.clicked()) {
+      upgradeChoices.clear();
+      screen = 'P';
+      break;
+    }
+    for (int i = upgradeChoices.size() - 1; i >= 0; i--) {
+      Upgrade u = upgradeChoices.get(i);
+      if (u.checkClick()) {
+        if (u.type == 'n') {
           upgradeChoices.clear();
+          screen = 'P';
           break;
         }
+        break;
       }
     }
+    break;
   case 'R':
     if (btnMainMenu.clicked()) {
       screen = 'M';
@@ -166,24 +179,10 @@ void levelDraw() {
   //u1.display();
   e1.attack(p1, ui);
 
-   if (upgradeChoices.isEmpty()) {
-    boolean abReady = upgradeTimerAB.isFinished();
-    boolean cReady = upgradeTimerC.isFinished();
-    if (abReady && cReady) {
-      openUpgradeMenu(new char[]{'a', 'b', 'c'});
-      upgradeTimerAB = new Timer(int(random(15000, 63000)));
-      upgradeTimerAB.start();
-      upgradeTimerC = new Timer(int(random(31415, 98166)));
-      upgradeTimerC.start();
-    } else if (abReady) {
-      openUpgradeMenu(new char[]{'a', 'b'});
-      upgradeTimerAB = new Timer(int(random(15000, 63000)));
-      upgradeTimerAB.start();
-    } else if (cReady) {
-      openUpgradeMenu(new char[]{'c'});
-      upgradeTimerC = new Timer(int(random(31415, 98166)));
-      upgradeTimerC.start();
-    }
+  if (pointTimer.isFinished()) {
+    upgradePoints++;
+    pointTimer = new Timer(int(random(500, 5000)));
+    pointTimer.start();
   }
 
   //Smooth Movement
@@ -216,26 +215,52 @@ void levelDraw() {
       ui.Health = ui.Health - 1;
       p1.Hit = true;
     }
+    // Thomas Li: Off-screen projectile cleanup
+    if (p.isOffScreen() == true) {
+      projectiles.remove(p);
+    }
   }
- if (p.isOffScreen() == true) {
-          projectiles.remove(p);
-  }
-  if (!upgradeChoices.isEmpty()) {
-    drawUpgradeMenu();
-  }
+
+  // --- DRAW SHOP BUTTON ON HUD MID-GAME ---
+  fill(0, 100, 200);
+  stroke(255);
+  strokeWeight(2);
+  rectMode(CORNER);
+  rect(width - 220, 20, 200, 50, 8);
+  
+  fill(255);
+  textSize(16);
+  textAlign(CENTER, CENTER);
+  text("SHOP (" + upgradePoints + " pts)", width - 120, 45);
 }
-// Thomas Li
-void openUpgradeMenu(char[] options) {
-  upgradeChoices.clear();
-  char[] optionsWithSkip = new char[options.length + 1];
-  arrayCopy(options, optionsWithSkip);
-  optionsWithSkip[options.length] = 'n'; // <-- CHANGE THIS LINE FROM 's' TO 'n'
-  int spacing = 150;
-  int startX = width / 2 - ((optionsWithSkip.length - 1) * spacing) / 2;
-  int centerY = height / 2;
-  for (int i = 0; i < optionsWithSkip.length; i++) {
-    upgradeChoices.add(new Upgrade(startX + i * spacing, centerY, optionsWithSkip[i]));
+
+void upgradeMenuScreen() {
+  background(30, 30, 50);
+  
+  fill(255, 215, 0);
+  textSize(40);
+  textAlign(CENTER, TOP);
+  text("UPGRADE SHOP", width / 2, 80);
+  
+  textSize(22);
+  text("Available Points: " + upgradePoints, width / 2, 140);
+  
+  if (upgradeChoices.isEmpty()) {
+    int centerX = width / 2;
+    int centerY = height / 2;
+    
+    // Spawn A (15 pts), B (15 pts), C (25 pts), why should skipping cost points?
+    upgradeChoices.add(new Upgrade(centerX - 270, centerY, 'a', 15));
+    upgradeChoices.add(new Upgrade(centerX - 90,  centerY, 'b', 15));
+    upgradeChoices.add(new Upgrade(centerX + 90,  centerY, 'c', 25));
+    upgradeChoices.add(new Upgrade(centerX + 270, centerY, 'n', 0));
   }
+  
+  for (Upgrade u : upgradeChoices) {
+    u.display();
+  }
+  
+  btnBack.display();
 }
 
 void drawUpgradeMenu() {
@@ -243,6 +268,7 @@ void drawUpgradeMenu() {
     u.display();
   }
 }
+
 void settingscreen() {
   // Ronan krejci
   background(#2f332a);
@@ -298,6 +324,7 @@ void label(String message) {
   fill(95);
   text(message, 1000, 80);
 }
+
 void winscreen(){
   loadImage("Winscreen1.png");
 }
