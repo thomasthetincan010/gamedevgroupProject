@@ -18,7 +18,7 @@ class Enemy {
     speed = 3;
     imageMode(CENTER);
 
-    e1 = loadImage("Rustedorb2.png");
+    e1 = loadImage("Wraith.png");
   }
   void display() {
     image (e1, x, y);
