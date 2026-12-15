@@ -46,7 +46,7 @@ void setup() {
   e1.x = 500;
   e1.y = 500;
 
-  pointTimer = new Timer(int(random(1000, 5000)));
+  pointTimer = new Timer(int(random(500, 5000)));
   pointTimer.start();
 }
 void draw() {
