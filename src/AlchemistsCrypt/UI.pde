@@ -13,6 +13,9 @@ class UI {
 
     if (start = true) {
       Healthbar();
+      if(Health>5){
+        Health = 5;
+      }
     }
   }
 
