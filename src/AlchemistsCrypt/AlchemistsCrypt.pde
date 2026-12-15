@@ -295,6 +295,8 @@ void keyReleased() {
     A = false;
   } else if (key == 'd' || key == 'D') {
     D = false;
+  }else if (key == 'q'||key =='Q' ){
+    screen = 'U';
   }
 }
 
