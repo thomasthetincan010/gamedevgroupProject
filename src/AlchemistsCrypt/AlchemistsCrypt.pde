@@ -31,7 +31,7 @@ void setup() {
 
   btnPlay = new Button(800, 600, 200, 100, 800, 600, "Play");
   btnSettings = new Button (800, 750, 100, 50, 800, 750, "Settings");
-  btnBack = new Button(300, 785, 200, 75, 400, 820, "a");
+  btnBack = new Button(300, 785, 200, 75, 400, 820, "Return");
   btnCredits = new Button (280, 650, 200, 50, 385, 680, "a");
   btnPause = new Button (10, 10, 80, 80, 50, 50, "a");
   btnMainMenu = new Button (245, 525, 300, 60, 395, 555, "a");
@@ -241,9 +241,9 @@ void levelDraw() {
 }
 
 void upgradeMenuScreen() {
-  background(30, 30, 50);
+  background(#2f332a);
   
-  fill(255, 215, 0);
+  fill(#8c997d);
   textSize(40);
   textAlign(CENTER, TOP);
   text("UPGRADE SHOP", width / 2, 80);
