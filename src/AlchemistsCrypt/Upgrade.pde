@@ -1,4 +1,3 @@
-// Thomas Li
 class Upgrade {
   int x, y, w, h;
   PImage icon;
@@ -81,15 +80,12 @@ class Upgrade {
       fill(20, 20, 30, 240);
       stroke(150);
       strokeWeight(1);
-
       rectMode(CORNER);
       rect(boxX, boxY, boxW, boxH, 5);
-
       fill(255, 215, 0);
       textAlign(LEFT, TOP);
       textSize(12);
       text(name.toUpperCase(), boxX + 8, boxY + 10);
-
       fill(220);
       textSize(11);
       text(description, boxX + 8, boxY + 25);
@@ -101,7 +97,7 @@ class Upgrade {
   boolean checkClick() {
     if (!isClicked && mouseX > x - w/2 && mouseX < x + w/2 && mouseY > y - h/2 && mouseY < y + h/2) {
       if (upgradePoints >= cost) {
-        upgradePoints -= cost; 
+        upgradePoints -= cost;
         isClicked = true;
         applyUpgradeEffect();
         return true;
@@ -122,7 +118,7 @@ class Upgrade {
       float roll = random(1);
       if (roll > 0.4) {
         if (ui != null) ui.Health += 2;
-        if (p1 != null) p1.speed += 4;
+        if (p1 != null) p1.speed += 3;
       } else {
         println("UNLUCKY!!! Good luck, you'll NEED it!");
         if (ui != null) ui.Health -= 1;
@@ -132,4 +128,3 @@ class Upgrade {
     }
   }
 }
-
