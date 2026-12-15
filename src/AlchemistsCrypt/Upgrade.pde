@@ -4,27 +4,33 @@ class Upgrade {
   char type;
   String name;
   String description;
+  int cost;
   boolean isClicked = false;
 
-  Upgrade(int posX, int posY, char upgradeType) {
+  Upgrade(int posX, int posY, char upgradeType, int upgradeCost) {
     x = posX;
     y = posY;
     w = 120;
     h = 160;
     type = upgradeType;
+    cost = upgradeCost;
 
     if (type == 'a') {
       name = "Upgrade A";
-      description = "Gives +1 Health.";
+      description = "Gives +1 Health.\nCost: " + cost + " pts";
       icon = loadImage("Upgradea.png");
     } else if (type == 'b') {
       name = "Upgrade B";
-      description = "Gives +2 Player Speed.";
+      description = "Gives +2 Player Speed.\nCost: " + cost + " pts";
       icon = loadImage("Upgradeb.png");
-    } else {
+    } else if (type == 'c') {
       name = "Upgrade C";
-      description = "Either really good or bad. ";
+      description = "Gambler's Risk: Good or Bad?\nCost: " + cost + " pts";
       icon = loadImage("Upgradec.png");
+    } else if (type == 'n') {
+      name = "Return to Game";
+      description = "Temporary: Return to Game";
+      icon = loadImage("Upgradeno.png");
     }
   }
 
@@ -93,29 +99,36 @@ class Upgrade {
 
   boolean checkClick() {
     if (!isClicked && mouseX > x - w/2 && mouseX < x + w/2 && mouseY > y - h/2 && mouseY < y + h/2) {
-      isClicked = true;
-      applyUpgradeEffect();
-      return true;
+      if (upgradePoints >= cost) {
+        upgradePoints -= cost; 
+        isClicked = true;
+        applyUpgradeEffect();
+        return true;
+      } else {
+        println("Not enough points!");
+      }
     }
     return false;
   }
 
   void applyUpgradeEffect() {
-    println("Picked up " + name + " (Type: " + type + ")");
+    println("Purchased " + name + " (Type: " + type + ")");
     if (type == 'a') {
-      ui.Health += 1;
+      if (ui != null) ui.Health += 1;
     } else if (type == 'b') {
-      p1.speed += 2;
+      if (p1 != null) p1.speed += 2;
     } else if (type == 'c') {
-// 60% chance for a lucky roll , 40% for an unlucky roll 
       float roll = random(1);
       if (roll > 0.4) {
-        ui.Health += 2;
-        p1.speed += 4;
+        if (ui != null) ui.Health += 2;
+        if (p1 != null) p1.speed += 4;
       } else {
-        ui.Health -= 1;
-        p1.speed -= 3;
+        println("UNLUCKY!!! Good luck, you'll NEED it!");
+        if (ui != null) ui.Health -= 1;
+        if (p1 != null) p1.speed -= 2;
       }
+    } else if (type == 'n') {
     }
   }
 }
+
